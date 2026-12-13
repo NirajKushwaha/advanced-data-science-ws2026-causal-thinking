@@ -11,8 +11,8 @@ If you haven't installed Pixi yet, follow the instructions on the [official Pixi
 Open your terminal and run the following commands:
 
 ```bash
-git clone https://github.com/NirajKushwaha/linz_class_2026_public.git
-cd linz_class_2026_public
+git clone https://github.com/NirajKushwaha/advanced-data-science-ws2026-causal-thinking.git
+cd advanced-data-science-ws2026-causal-thinking
 pixi install
 ```
 
