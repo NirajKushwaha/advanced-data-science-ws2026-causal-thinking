@@ -104,9 +104,9 @@ def generate_schooling_data(n=100000, seed=2026, show_ability=False,
     ability = rng.normal(size=n) ## This helps us create a biased treatment assignment / observation table.
 
     u = rng.normal(scale=1.5, size=n)
-    epsilon = rng.normal(scale=0.5, size=n)
+    eta = rng.normal(scale=0.5, size=n)
     S = np.rint(12 + 2 * ability + u).astype(int)
-    Y_school = 1 + 0.08 * S + 0.30 * ability + epsilon
+    Y_school = 1 + 0.08 * S + 0.30 * ability + eta
 
     if show_ability:
         school_data = pd.DataFrame({"ability": ability, "years_in_school": S, "log_wage": Y_school})
@@ -144,9 +144,14 @@ def generate_job_data(n=100000, seed=2026):
         - 'Y': observed outcome
     """
 
-    school_data, rng = generate_schooling_data(n=n, seed=seed, show_ability=True, return_rng=True)
-    S = school_data["years_in_school"]
-    ability = school_data["ability"]
+    # school_data, rng = generate_schooling_data(n=n, seed=seed, show_ability=True, return_rng=True)
+    # S = school_data["years_in_school"]
+    # ability = school_data["ability"]
+
+    rng = np.random.default_rng(seed)
+    ability = rng.normal(size=n)
+    u = rng.normal(scale=1.5, size=n)
+    S = np.rint(12 + 2 * ability + u).astype(int)
 
     job_noise = rng.normal(size=n)
     professional_job = (0.35 * (S - 12) + 0.60 * ability + job_noise > 0).astype(int)
