@@ -2,9 +2,11 @@
 
 Follow the steps below to download the repository and set up the environment on your computer.
 
-### 1. Install Pixi
+### 1. Install Pixi and Git
 
-If you haven't installed Pixi yet, follow the instructions on the [official Pixi installation page](https://pixi.prefix.dev/latest/#installation) for your OS.
+If you haven't installed `Pixi` and `Git` yet, follow the installation instructions (for your OS) from their official webpage:
+- Pixi: [installation instructions](https://pixi.prefix.dev/latest/#installation) 
+- Git: [installation instructions](https://git-scm.com/install/)
 
 ### 2. Clone the repository and install the environment.
 
