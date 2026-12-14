@@ -1,6 +1,6 @@
 ## Setup Instructions
 
-Follow the steps below to download the repository and set up the environment on your computer using [Pixi](https://pixi.sh/).
+Follow the steps below to download the repository and set up the environment on your computer.
 
 ### 1. Install Pixi
 
