@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 
+##### Functions for day 1's lab sessions #####
 def generate_wages_data(n=100000, seed=2026, show_ability=False, randomized_treatment=False):
     """
     Generate a dataset for a simple causal inference example.
@@ -160,61 +161,64 @@ def generate_job_data(n=100000, seed=2026):
 
     return job_data
 
-
-def generate_iv_data(n=100000, seed=2026, show_ability=False):
-    """
-    Generate a dataset for an instrumental variables example.
-
-    A scholarship offer Z is randomly assigned. A 25 percent share of the
-    population is composed of compliers: the offer causes them to complete
-    two additional years of schooling.
-
-    Returns
-    -------
-    full_data : pd.DataFrame
-        Full simulated world, including the lottery, compliance status,
-        potential schooling, schooling, and log wages.
-    data_for_analyst : pd.DataFrame
-        Observed analyst view containing only Z, schooling, and log wages.
-    """
-
+##### Functions for day 2's lab sessions #####
+def _generate_iv_population(n, seed):
     rng = np.random.default_rng(seed)
-
     ability = rng.normal(size=n)
     u = rng.normal(scale=1.5, size=n)
     epsilon = rng.normal(scale=0.5, size=n)
-
     S0 = np.clip(np.rint(12 + 2 * ability + u).astype(int), 4, 20)
-    complier = (rng.random(n) < 0.25).astype(int)
+    effect_per_year = 0.08 + 0.03 * ability
+    return rng, ability, epsilon, S0, effect_per_year
+
+
+def generate_iv_data(n=100000, seed=2026, show_ability=False):
+    """Generate the first scholarship-lottery dataset for an IV example."""
+    rng, ability, epsilon, S0, effect_per_year = _generate_iv_population(n, seed)
+
+    complier = (ability >= np.quantile(ability, 0.75)).astype(int)
     Z = rng.integers(0, 2, size=n)
     S1 = S0 + 2 * complier
     S = S0 + (S1 - S0) * Z
-
-    effect_per_year = 0.08 + 0.03 * ability
     Y = 1 + effect_per_year * S + 0.30 * ability + epsilon
 
-    if show_ability:
-        full_data = pd.DataFrame({
-            "ability": ability,
-            "complier": complier,
-            "effect_per_year": effect_per_year,
-            "Z": Z,
-            "S0": S0,
-            "S1": S1,
-            "S": S,
-            "log_wage": Y,
-        })
-    else:
-        full_data = pd.DataFrame({
-            "complier": complier,
-            "effect_per_year": effect_per_year,
-            "Z": Z,
-            "S0": S0,
-            "S1": S1,
-            "S": S,
-            "log_wage": Y,
-        })
+    full_data = pd.DataFrame({
+        "ability": ability,
+        "complier": complier,
+        "effect_per_year": effect_per_year,
+        "Z": Z,
+        "S0": S0,
+        "S1": S1,
+        "S": S,
+        "log_wage": Y,
+    })
+    if not show_ability:
+        full_data = full_data.drop(columns="ability")
 
     data_for_analyst = full_data[["Z", "S", "log_wage"]].copy()
+    return full_data, data_for_analyst
 
+
+def generate_iv_data_second_lottery(n=100000, seed=2026, show_ability=False):
+    """Generate a second lottery for a different group in the same population."""
+    _, ability, epsilon, S0, effect_per_year = _generate_iv_population(n, seed)
+
+    complier2 = (ability <= np.quantile(ability, 0.25)).astype(int)
+    Z2 = np.random.default_rng(seed + 1).integers(0, 2, size=n)
+    S2 = S0 + 2 * complier2 * Z2
+    Y2 = 1 + effect_per_year * S2 + 0.30 * ability + epsilon
+
+    full_data = pd.DataFrame({
+        "ability": ability,
+        "complier2": complier2,
+        "effect_per_year": effect_per_year,
+        "Z2": Z2,
+        "S0": S0,
+        "S2": S2,
+        "log_wage_2": Y2,
+    })
+    if not show_ability:
+        full_data = full_data.drop(columns="ability")
+
+    data_for_analyst = full_data[["Z2", "S2", "log_wage_2"]].copy()
     return full_data, data_for_analyst
