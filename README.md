@@ -1,4 +1,4 @@
-## Setup Instructions
+## Setup Instructions.
 
 Follow the steps below to download the repository and set up the environment on your computer.
 
@@ -37,7 +37,7 @@ http://localhost:8888/lab?token=...
 Copy the URL from your terminal, paste it into your web browser, and press Enter.
 
 
-## Testing
+## Testing.
 
 To verify that all dependencies and components have been installed correctly, run the first cell in `test_notebook.ipynb`.
 
